@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English – Alain</title>
+<style>
+:root{--bg:#f4f6fb;--sf:#fff;--ink:#17233b;--mu:#6b7690;--ln:#dbe1ee;--ac:#c8102e;--ok:#1f7a4d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10162a;--sf:#1a2240;--ink:#eef1fa;--mu:#9aa6c4;--ln:#2c3659;--ac:#ff5a70;--ok:#4cc48a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10162a;--sf:#1a2240;--ink:#eef1fa;--mu:#9aa6c4;--ln:#2c3659;--ac:#ff5a70;--ok:#4cc48a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font:700 1.7rem Georgia,"Times New Roman",serif;margin:0 0 14px}
+.tabs,.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+button,input,textarea{font:inherit;color:var(--ink)}
+.tab{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:7px 14px;white-space:nowrap;cursor:pointer}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{margin:12px 0}.seg button{flex:1;border:0;border-bottom:3px solid var(--ln);background:none;padding:8px;cursor:pointer;color:var(--mu)}
+.seg button.on{border-color:var(--ac);color:var(--ink);font-weight:700}
+input,textarea{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:10px 0}
+@media(max-width:480px){.add{grid-template-columns:1fr}}
+.btn{border:0;border-radius:8px;background:var(--ac);color:#fff;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn.s{background:var(--sf);color:var(--ink);border:1px solid var(--ln)}
+.row{display:flex;gap:10px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--ln)}
+.row b{flex:1;font-weight:600}.row span{flex:1;color:var(--mu)}
+.row i{font-style:normal;cursor:pointer;color:var(--mu);padding:0 6px}
+.mu{color:var(--mu);font-size:.85rem}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:36px 20px;text-align:center;min-height:170px;margin:14px 0}
+.card .p{font:600 1.5rem Georgia,serif}.card .a{margin-top:14px;font-size:1.25rem;color:var(--ok)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+details{margin-top:28px}summary{cursor:pointer;color:var(--mu)}
+textarea{height:110px;margin:8px 0}
+.row input{padding:6px 8px;flex:1;min-width:0}.row i{font-size:1.05rem}
+.fl{display:inline-flex;gap:6px;vertical-align:middle;margin-left:8px}.fl svg{border:1px solid var(--ln);border-radius:2px}
+</style></head><body><main>
+<h1>English – Alain <span class="fl"><svg viewBox="0 0 60 30" width="36" height="18" role="img" aria-label="Royaume-Uni"><clipPath id="fs"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ft"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fs)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ft)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><svg viewBox="0 0 3 2" width="27" height="18" role="img" aria-label="Irlande"><rect width="1" height="2" fill="#169B62"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#FF883E"/></svg><svg viewBox="0 0 3 2" width="27" height="18" role="img" aria-label="France"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span></h1>
+<div class="tabs" id="tabs"></div>
+<div class="seg" id="seg"><button data-m="liste">Liste</button><button data-m="rev">Réviser</button></div>
+<div id="view"></div>
+
+</main>
+<script>
+const D={"voc": [["abroad", "à l'étranger"], ["advice", "conseil"], ["agricultural field", "champ agricole"], ["all saints day", "Toussaint"], ["anthem", "hymne"], ["ashes", "cendres"], ["at last", "enfin"], ["awful", "terrible"], ["bare arms", "bras nus"], ["barefoot", "pieds nus"], ["bargain", "bonne affaire"], ["barley", "orge"], ["behaviour", "comportement"], ["bench", "banc"], ["bin", "poubelle"], ["bite", "morsure"], ["Blizzard", "Blizzard"], ["boarding school", "internat"], ["boundary", "limite"], ["brackish ponds", "étang saumâtre"], ["braids", "tresses"], ["bride", "marié"], ["Bullock", "bœuf"], ["bumble bee", "bourdon"], ["bunk-bed", "lit superposé"], ["burglar", "cambrioleur"], ["cancel", "annuler"], ["Cardboard", "carton"], ["Carpenter", "charpentier"], ["cash", "argent liquide"], ["cattle", "Bétail"], ["chapter", "chapitre"], ["character", "personnage"], ["cheap", "peu couteux"], ["chess", "Echecs(jeu)"], ["choir", "chorale"], ["chop", "côtelette"], ["clever", "intelligent"], ["cliff", "falaise"], ["Coach trip", "Coach trip voyage en autocar"], ["confortable", "Confortable"], ["cost of living", "le coût de la vie"], ["course", "cours formation cursus"], ["criss-crossed", "entrelacé"], ["crockery", "vaisselle"], ["crops", "récoltes"], ["crowd", "foule"], ["crowded", "bondée"], ["cupboard", "placard"], ["currently", "actuellement"], ["cycling lane", "piste cyclable"], ["dangerous", "dangereuse"], ["delicious", "Succulent"], ["démonstration", "manifestation"], ["dilapidated state", "Vétuste"], ["disgusting", "répugnant"], ["dishwasher", "lave vaisselle"], ["doused", "aspergé"], ["down size", "diminuer"], ["drop off", "enregistrement"], ["dump", "déchèterie"], ["ear plugs", "boule « QUIECE »"], ["earing", "boucle d’oreilles"], ["earthquake", "tremblement de terre"], ["egg yolk", "jaune d'œuf"], ["encroashing", "envahissement"], ["entertains", "divertit"], ["exhibit", "exposition"], ["exposure", "exposition"], ["Expressions", "anyway"], ["failed", "échouer"], ["fairy chimney", "cheminée de fée"], ["fatherhood", "paternité"], ["fliding", "glissement"], ["flight attendant", "hôtesse de l’air"], ["flock", "troupeau"], ["floods", "inondations"], ["flowing stream", "ruisseau"], ["flu", "grippe"], ["foam", "mousse"], ["foggy", "brumeux"], ["fool", "imbécile"], ["fortunately", "heureusement"], ["frendly", "amical"], ["funeral", "obsèques"], ["garlic", "ail"], ["Get", "To get a job"], ["goldfish", "poisson rouge"], ["granddaughter", "petite fille"], ["grandson", "petit fils"], ["great", "super"], ["green", "Verdoyante"], ["handsome", "beau pour un homme"], ["harbouring", "abritant"], ["head ache", "mal de crâne"], ["healer", "guérisseur"], ["heifer", "génisse"], ["height", "la taille"], ["helpful", "utile"], ["héritage", "patrimoine"], ["highway code", "code de la route"], ["house builder", "maçon"], ["howerer", "cependant"], ["huge", "énorme"], ["humming", "fredonner"], ["increassingly", "de plus en plus"], ["Instead", "au lieu"], ["Involve", "impliqué"], ["Kind", "gentil"], ["Lamb", "agneau"], ["Landscape", "paysage"], ["lecterer", "conférencier"], ["leek", "poireau"], ["legibly", "lisiblement"], ["lit superposé", "bunk-bed"], ["lively", "vif"], ["Liver", "foie"], ["lopsided", "bancale"], ["low-lying", "faible attitude"], ["luxurious", "luxurieux"], ["Make / Do", "To do the washing up"], ["marquee", "chapiteau"], ["modern", "moderne"], ["monsoon", "mousson"], ["muddy", "boueux"], ["mulled wine", "vin chaud"], ["my figure", "ma silhouette"], ["naughty", "méchant"], ["necklace", "collier"], ["neighbour", "voisin"], ["nephew", "neveu"], ["nightmare", "cauchemar"], ["noisy", "Bruyant"], ["notice", "Notice"], ["nowadays", "de mos jours"], ["Nutmeg", "noix de muscade"], ["oolitic limestone", "calcaire oolithique"], ["overcome surmonté", "surmonté surmonté"], ["painter", "peintre"], ["paragliding", "parapente"], ["parents in law", "beaux parents"], ["patent", "un brevet"], ["paternity leave", "congé de patertité"], ["petrified", "pétrifié"], ["picturesque", "Pittoresque"], ["piglet", "porcelet"], ["pike", "brochet"], ["pill", "une pilule"], ["plaiting", "tressage"], ["plumber", "plombier"], ["polling station", "bureau de vote"], ["practical", "pratique"], ["principles", "des principes"], ["properly", "correctement"], ["quiet", "Calme"], ["quite", "assez"], ["rabish", "ordures"], ["rainy", "pluvieux"], ["reached", "atteint"], ["really", "vraiment"], ["rectory", "presbytère"], ["relationship", "relations"], ["reliable", "fiable"], ["Ring tone", "sonnerie"], ["roundabout", "rond-point"], ["row", "rang"], ["sample", "echantillon"], ["sand bancks", "banc de sable"], ["scaffolding", "un échafaudage"], ["scared", "effrayé"], ["scenic view", "vue panoramique"], ["Science columnist", "chroniqueur scientifique"], ["seed", "semences"], ["sellotape", "ruban adhésif"], ["serious", "sérieux"], ["sewing machine", "machine à coudre"], ["shawl", "châle"], ["sheltered", "protégé"], ["shrimp", "crevette"], ["Shy", "timide"], ["sightseeing", "tourisme"], ["sin", "péché"], ["skill", "compétence"], ["sky scraper", "gratte ciel"], ["slow-onset", "évolution lente"], ["snow storm", "tempête de neige"], ["solicitor", "notaire"], ["sore arm", "bras douloureux"], ["sore throat", "mal de gorge"], ["spacious", "Spacieux"], ["spare sparts", "pièces détachées sparts"], ["sparkling", "pétillant"], ["spicy", "Epicée"], ["Spill", "renverser (liquide)"], ["spine", "colonne vertébrale"], ["spoilt", "gâté"], ["spread out", "propager"], ["square meter", "mètre carré"], ["starling", "étourneau"], ["sticky tape", "ruban adhésif"], ["sting", "piqure"], ["strength", "Force"], ["struggles", "difficultés"], ["stung", "piqué"], ["sunny", "ensoleillé"], ["supply", "approvisionnement"], ["survey", "sondage"], ["table cloth", "nappe"], ["table game", "jeu de société"], ["tail", "queue"], ["talkative", "bavard"], ["tastless", "insipide"], ["tasty", "bonne"], ["the hub", "le centre"], ["thick", "épais"], ["thicker", "épaisseur"], ["threatening", "menaçant"], ["through out", "à travers"], ["thrush", "grive"], ["tide", "marée"], ["tights", "collants"], ["tiler", "carreleur"], ["tiling", "carrelage"], ["tip", "pourboire"], ["topic", "sujet"], ["tough", "dure"], ["touristic", "Touristique"], ["towel", "serviette"], ["tropical", "tropical"], ["tummy ache", "mal de ventre"], ["turn it off", "éteindre"], ["turnip", "navet"], ["unashamedly", "sans aucune honte"], ["user friendly", "convivialité"], ["Verbes", "To blow a whistle"], ["Vocabulaire", "bunk-bed"], ["wafer", "gaufrette"], ["wasp", "guêpe"], ["waste", "déchets"], ["watercress", "cresson"], ["wear and tear", "l’usure"], ["wedding dress", "habits de noce"], ["weirdly", "bizarrement"], ["whistle blower", "lanceur d'alerte"], ["willpower", "volonté"], ["Wilted", "Flétrie"], ["worsened", "aggravé"], ["yeast", "levure"], ["youth hotel", "auberge de jeunesse"]], "exp": [["Difficult to get on with", "difficile de s’entendre"], ["Don’t think about it", "n’y pense pas"], ["easy going", "facile à vivre"], ["For a last", "pour au moins"], ["For a While", "pendant un certain temps"], ["go for it", "se lancer"], ["hangover", "geule de bois"], ["He Is not in", "il n’est pas la"], ["hear from you", "avoir de vos nouvelles"], ["Her you are at last", "te voilà enfin"], ["How’s it all going?", "Comment ça se passe"], ["I am fed up", "j’en ai assez"], ["I am fine", "ça va"], ["I am not doing Well", "je n’a vais pas bien"], ["I am really into", "je suis passionné par"], ["I could not", "Je ne pouvais pas"], ["I don’t feel like", "Je n’ai pas envie."], ["I don’t mind", "Ça ne me dérange pas"], ["I get on well", "je m’entends bien"], ["I guess", "je suppose"], ["I guess that's taken up all your time and energy", "Je suppose que ça a pris tout votre temps et votre énergie."], ["I have a pain", "j’ai une douleur"], ["I was stung by", "J'ai été piqué par"], ["I was supposed", "je devais."], ["I’ll put through you to IT", "je vous Mets en relation avec l’informatique"], ["icing on the cake", "cerise sur le gâteau"], ["It got worse", "ça a empiré"], ["It is great", "C’est super"], ["It’s worth", "ça vaut la peine"], ["keep touch", "garder le contact"], ["Life size", "grandeur nature"], ["Looking forward to meeting you", "hâte de vous rencontrer"], ["money don't grow on trees", "l'argent ne pousse pas sur les arbres"], ["nestling beside", "blotti contre"], ["nether of us", "aucun de nous"], ["No fewer than", "pas moins que"], ["Not a purpose", "pas un but"], ["obtenir un travail", "To get a job"], ["Pain your neck", "souffrir du cou"], ["Pick me up", "viens me chercher."], ["Rushing around", "se précipiter"], ["she was so mean", "elle était si méchante"], ["So much better", "tellement mieux"], ["Sufferers’lives", "la vie de victimes"], ["the bustling old market towns", "les anciennes villes de marché animées"], ["The man is having dinner", "l’homme dine"], ["To do the washing-up", "faire la vaisselle"], ["to hold a grudge", "avoir de la rancune"], ["Too worried", "très inquiet"], ["we'll only go around two more", "nous ne ferons que deux tours de plus"], ["Why do you come over to my place?", "pourquoi tu viens chez moi?"], ["You are welcome", "Je vous en prie"]], "ver": [["To avoid", "éviter"], ["To be fited", "à installer"], ["to be in a fix", "être dans le pétrin"], ["to be in demand", "être sollicité"], ["To be in tune", "être en phase"], ["To be into", "être a fond"], ["to be worn out", "être épuisé"], ["To blow a whistle", "donner l'alerte"], ["To blow a whistle", "donner un coup de sifflet lancer une alerte"], ["to blow the horn", "klaxonner"], ["To book", "réserver"], ["To bother", "déranger"], ["to change your mind", "changer d’avis"], ["To cheat", "tricher"], ["to conjure", "évoquer"], ["to dress up", "s'habiller"], ["To fetch", "aller chercher"], ["to gamble", "parier"], ["To give in", "céder"], ["To go for it", "foncer"], ["To graduate", "obtenir un diplôme"], ["To Hang up", "raccrocher"], ["To have a dream", "rèver"], ["To herd us", "nous rassembler"], ["To Improve", "améliorer"], ["To knit", "tricoter"], ["to launch", "lancer"], ["to look after", "s'occuper"], ["to make fun of", "se moquer de"], ["To notice", "remarquer"], ["to occur", "se produire"], ["To Pick up", "ramasser"], ["to postpone", "reporter"], ["to provide", "fournir"], ["to put off", "remettre à plus tard"], ["To release", "relâcher"], ["To resign", "démissionner"], ["To run away", "fuir"], ["to sew", "coudre"], ["To sort", "trier"], ["to struggle", "lutter"], ["To swell", "gonfler"], ["To swipe", "laver au balai"], ["To take care", "prendre soin"], ["to target", "cibler"], ["To tear", "déchirer"], ["To tidy", "ranger"], ["to tun the tap", "fermer le robinet"], ["To weed", "désherber"], ["To whistle", "siffler"], ["to wither", "se flétrir"]], "mk": [["To do a good job", "avoir un bon travail"], ["To do a research", "faire une recherche"], ["To do an examination", "passer un examen"], ["To do an exercise", "faire un exercice"], ["To do business", "faire de affaires"], ["To do harm", "faire du mal"], ["To do homework", "faire ses devoirs"], ["To do one’s best", "faire de son mieux"], ["To do one’s study", "faire des études"], ["To do ones’hair", "se coiffer"], ["To do someone a favour", "Rendre service à quelqu'un"], ["To do the washing up", "faire la vaisselle"], ["To make a complaint", "déposer une plainte"], ["To make a fuss", "faire des histoires"], ["To make a journey", "faire un voyage"], ["To make a lot of money", "faire de l’argent"], ["To make a mistake", "faire une erreur"], ["To make a noise", "faire un bruit"], ["To make a speech", "faire un discours"], ["To make a will", "faire un testament"], ["To make an appointment", "prendre rendez-vous"], ["To make an effort", "faire un effort"], ["To make an excuse", "s’excuser"], ["To make friends", "se faire des amis"], ["To make fun of someone", "Se moquer de quelqu'un"]], "get": [["To get a job", "trouver un emploi"], ["To get a message", "recevoir un message"], ["To get a newspper", "obtenir un journal"], ["To get a present", "recevoir un cadeau"], ["To get a ticket", "obtenir un billet"], ["to get advice", "demander conseil"], ["To get an email", "recevoir un courriel"], ["To get angry", "se mettre en colère"], ["To get better", "s’améliore"], ["To get cold feet", "avoir froid aux pieds"], ["To get divorced", "divorcer"], ["To get home", "rentrer à la maison"], ["To get lost", "se perdre"], ["To get married", "se marier"], ["To get nervous", "s’énerver"], ["To get on /off", "monter descendre"], ["To get on well with", "s'entendre avec"], ["To get on work", "se mettre au travail"], ["To get rid off", "se débarrasser"], ["To get to school", "aller à l'école"], ["To get to work", "Se rendre au travail"], ["To get up", "se lever"], ["To get weaker", "S'affaiblir"], ["To get worse", "s'aggraver"]], "loc": [["actually", "en fait"], ["although", "bien que"], ["any way", "en tout cas"], ["at least", "au moins"], ["By the way", "au fait"], ["currently", "actuellement"], ["For a last", "pour au moins"], ["quite", "assez"], ["through out", "à travers"], ["towards", "vers"], ["while", "tandis que/pendant que"]]},K="alain-english-v2",N={voc:"Vocabulaire",exp:"Expressions",ver:"Verbes",mk:"Make / Do",get:"Get",loc:"Locutions divers"};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const srt=()=>Object.keys(S).forEach(k=>S[k].sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"})));
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.voc)S=JSON.parse(JSON.stringify(D));
+Object.keys(N).forEach(k=>{S[k]=Array.isArray(S[k])?S[k].filter(p=>Array.isArray(p)&&p.length>=2).map(p=>[String(p[0]),String(p[1])]):[]});srt();
+const save=()=>{srt();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let cat="voc",mode="liste",q="",dir=0,queue=[],shown=false,ok=0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function newQueue(){queue=shuffle(S[cat].map((_,i)=>i));shown=false;ok=0}
+function render(){
+ $("#tabs").innerHTML=Object.keys(N).map(k=>`<button class="tab ${k===cat?"on":""}" data-c="${k}">${N[k]} (${S[k].length})</button>`).join("");
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+ mode==="liste"?list():review();
+}
+let qe="",qf="",ed=-1,all=false,lf=null;
+function res(){try{res0()}catch(e){$("#res").innerHTML='<p class="mu">Erreur : '+esc(e.message)+'</p>'}}
+function res0(){
+ const a=qe.toLowerCase(),b=qf.toLowerCase(),r=$("#res");
+ if(!a&&!b&&!all){r.innerHTML=`<p class="mu">Tapez un mot pour afficher sa traduction.</p>`;return}
+ const L=S[cat].map((p,i)=>[p,i]).filter(([p])=>(!a||p[0].toLowerCase().startsWith(a))&&(!b||p[1].toLowerCase().startsWith(b)));
+ if(b||(all&&!a&&lf==="qf"))L.sort((x,y)=>x[0][1].localeCompare(y[0][1],"fr",{sensitivity:"base"}));
+ const en=!b&&(a||(all&&lf==="qe"));if(en)L.sort((x,y)=>x[0][0].localeCompare(y[0][0],"en",{sensitivity:"base"}));
+ r.innerHTML=`<p class="mu">${L.length} résultat(s)</p>`+(L.map(([p,i])=>i===ed?`<div class="row"><input id="ef" value="${esc(p[1])}"><input id="ee" value="${esc(p[0])}"><select id="ec">${Object.keys(N).map(k=>`<option value="${k}"${k===cat?" selected":""}>${esc(N[k])}</option>`).join("")}</select><i data-s="${i}" title="Valider">✓</i><i data-x="1" title="Annuler">↩</i></div>`:`<div class="row">${en?`<b>${esc(p[0])}</b><span>${esc(p[1])}</span>`:`<b>${esc(p[1])}</b><span>${esc(p[0])}</span>`}<i data-e="${i}" title="Corriger">✎</i><i data-d="${i}" title="Supprimer">✕</i></div>`).join("")||`<p class="mu">Aucun résultat. Vous pouvez l’ajouter ci-dessous.</p>`);
+}
+function list(){
+ $("#view").innerHTML=`<input id="qe" placeholder="Chercher en anglais" value="${esc(qe)}" autocomplete="off"><input id="qf" placeholder="Chercher en français" value="${esc(qf)}" autocomplete="off" style="margin-top:8px"><div id="res"></div>
+ <details><summary>Ajouter un mot</summary><div class="add"><input id="ne" placeholder="Anglais"><input id="nf" placeholder="Français"><button class="btn" id="ad">Ajouter</button></div><button class="btn s" id="bkc" style="margin-top:4px">Sauvegarde CSV</button> <button class="btn s" id="bkh" style="margin-top:4px">Enregistrer le fichier</button> <label class="btn s" style="display:inline-block;margin-top:4px">Importer un fichier Excel (.xlsx)<input type="file" id="xl" accept=".xlsx" hidden></label></details><p class="mu" id="xm"></p>`;
+ $("#qe").onclick=$("#qf").onclick=e=>{const i=e.target.id;if(lf&&lf!==i){qe=qf="";$("#qe").value=$("#qf").value=""}all=!(all&&lf===i);lf=i;res()};$("#qe").oninput=e=>{qe=e.target.value;res()};$("#qf").oninput=e=>{qf=e.target.value;res()};
+ const add=()=>{const e=$("#ne").value.trim(),f=$("#nf").value.trim();if(!e||!f)return;S[cat].push([e,f]);S[cat].sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));queue=[];save();render()};
+ $("#ad").onclick=add;$("#nf").onkeydown=e=>{if(e.key==="Enter")add()};
+ $("#bkh").onclick=()=>{const sc=document.scripts[document.scripts.length-1],t=sc.textContent.replace(/const D=\{.*?\},K=/s,()=>"const D="+JSON.stringify(S).replace(/<\//g,"<\\/")+",K="),h="<!DOCTYPE html>\n"+document.documentElement.outerHTML.replace(sc.textContent,()=>t),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html;charset=utf-8"}));a.download="english-alain.html";a.click();const x=$("#xm");if(x)x.textContent="Fichier english-alain.html téléchargé avec tous les mots."};
+ $("#bkc").onclick=()=>{const q=t=>'"'+String(t).replace(/"/g,'""')+'"',L=[["Catégorie","Anglais","Français"]];Object.keys(S).forEach(k=>S[k].forEach(p=>L.push([N[k],p[0],p[1]])));saveCsv("english-alain-sauvegarde-"+new Date().toISOString().slice(0,10)+".csv","\uFEFF"+L.map(r=>r.map(q).join(";")).join("\r\n"))};
+ $("#xl").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;let t;try{t=await importXlsx(f)}catch(x){t="Fichier illisible : utilisez un .xlsx (colonne A anglais, colonne B français)."}$("#xm").textContent=t};
+ res();
+}
+async function folder(){
+ const db=await new Promise((ok,ko)=>{const r=indexedDB.open("ea",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onsuccess=()=>ok(r.result);r.onerror=ko});
+ let h=await new Promise(ok=>{const q=db.transaction("k").objectStore("k").get("dir");q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)});
+ if(h&&await h.queryPermission({mode:"readwrite"})!=="granted"&&await h.requestPermission({mode:"readwrite"})!=="granted")h=null;
+ if(!h){h=await showDirectoryPicker({id:"anglais",mode:"readwrite",startIn:"desktop"});db.transaction("k","readwrite").objectStore("k").put(h,"dir")}
+ return h}
+async function saveCsv(name,txt){
+ const m=t=>{const x=$("#xm");if(x)x.textContent=t};
+ try{if(!window.showDirectoryPicker)throw 0;const d=await folder(),w=await(await d.getFileHandle(name,{create:true})).createWritable();await w.write(txt);await w.close();m("Enregistré dans le dossier « "+d.name+" » : "+name)}
+ catch(e){if(e&&e.name==="AbortError")return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));a.download=name;a.click();m("Téléchargé dans Téléchargements (enregistrement dans un dossier non pris en charge par ce navigateur).")}}
+const inflate=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+async function readZip(buf){const v=new DataView(buf),u=new Uint8Array(buf),F={};let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+ const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);
+ for(let i=0;i<n;i++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)),ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);F[name]=[m,u.subarray(ds,ds+cs)];p+=46+nl+xl+cl}
+ return F}
+const zget=async(F,k)=>{const[m,d]=F[k];return new TextDecoder().decode(m===8?await inflate(d):d)};
+const dec=t=>t.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n)).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&");
+async function importXlsx(file){
+ const F=await readZip(await file.arrayBuffer());let sh=[];
+ if(F["xl/sharedStrings.xml"])sh=[...(await zget(F,"xl/sharedStrings.xml")).matchAll(/<si\b[^>]*>(.*?)<\/si>/gs)].map(m=>dec([...m[1].matchAll(/<t\b[^>]*>(.*?)<\/t>/gs)].map(t=>t[1]).join("")));
+ const name=Object.keys(F).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0],x=await zget(F,name),rows=[];
+ for(const r of x.matchAll(/<row\b[^>]*>(.*?)<\/row>/gs)){const row=[];
+  for(const c of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>(.*?)<\/c>)/gs)){const at=c[1],b=c[2]||"",col=/\sr="([A-Z]+)/.exec(at),t=/\st="(\w+)"/.exec(at),v=/<v>(.*?)<\/v>/s.exec(b);if(!col)continue;
+   let val=t&&t[1]==="s"&&v?sh[+v[1]]:t&&t[1]==="inlineStr"?dec([...b.matchAll(/<t\b[^>]*>(.*?)<\/t>/gs)].map(m=>m[1]).join("")):v?dec(v[1]):"";
+   row[col[1].charCodeAt(0)-65]=String(val||"").trim()}
+  rows.push(row)}
+ if(rows.length&&/^(anglais|english|mot|word)$/i.test(rows[0][0]||""))rows.shift();
+ const have=new Set(S[cat].map(p=>p[0].toLowerCase())),add=[];let dup=0;
+ for(const[a,b]of rows){if(!a||!b)continue;if(have.has(a.toLowerCase())){dup++;continue}have.add(a.toLowerCase());add.push([a,b])}
+ S[cat].push(...add);queue=[];save();render();
+ return `${add.length} ajoutée(s) dans « ${N[cat]} »`+(dup?`, ${dup} déjà présente(s) ignorée(s).`:".")}
+function listOld(){
+ const t=q.toLowerCase(),L=S[cat].map((p,i)=>[p,i]).filter(([p])=>!t||p[0].toLowerCase().includes(t)||p[1].toLowerCase().includes(t));
+ $("#view").innerHTML=`<input id="q" placeholder="Rechercher en anglais ou en français" value="${esc(q)}">
+ <div class="add"><input id="ne" placeholder="Anglais"><input id="nf" placeholder="Français"><button class="btn" id="ad">Ajouter</button></div>
+ <p class="mu">${L.length} entrée(s)</p>`+(L.map(([p,i])=>`<div class="row"><b>${esc(p[0])}</b><span>${esc(p[1])}</span><i data-d="${i}" title="Supprimer">✕</i></div>`).join("")||`<p class="mu">Aucun résultat. Ajoutez votre première entrée ci-dessus.</p>`);
+ const qi=$("#q");qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;list();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
+ const add=()=>{const e=$("#ne").value.trim(),f=$("#nf").value.trim();if(!e||!f)return;S[cat].push([e,f]);S[cat].sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));queue=[];save();render()};
+ $("#ad").onclick=add;$("#nf").onkeydown=e=>{if(e.key==="Enter")add()};
+}
+function review(){
+ if(!queue.length)newQueue();
+ const v=$("#view");
+ if(!S[cat].length){v.innerHTML=`<p class="mu">Cette catégorie est vide. Ajoutez des entrées dans l’onglet Liste.</p>`;return}
+ const left=queue.length,p=S[cat][queue[0]],[a,b]=dir?[p[1],p[0]]:[p[0],p[1]];
+ v.innerHTML=`<div class="acts"><button class="btn s" id="dr">${dir?"Français → Anglais":"Anglais → Français"}</button><button class="btn s" id="rs">Mélanger</button></div>
+ <p class="mu" style="text-align:center">${ok} sues · ${left} restante(s)</p>
+ <div class="card"><div class="p">${esc(a)}</div>${shown?`<div class="a">${esc(b)}</div>`:""}</div>
+ <div class="acts">${shown?`<button class="btn" id="kn" style="background:var(--ok)">Je savais</button><button class="btn" id="re">À revoir</button>`:`<button class="btn" id="sh">Voir la réponse</button>`}</div>`;
+ $("#dr").onclick=()=>{dir=1-dir;shown=false;render()};$("#rs").onclick=()=>{newQueue();render()};
+ if(shown){$("#kn").onclick=()=>{queue.shift();ok++;shown=false;if(!queue.length)newQueue(),ok=0;render()};
+  $("#re").onclick=()=>{const i=queue.shift();queue.splice(Math.min(4,queue.length),0,i);shown=false;render()}}
+ else $("#sh").onclick=()=>{shown=true;render()};
+}
+document.addEventListener("keydown",e=>{if(e.target.id==="ee"||e.target.id==="ef"){if(e.key==="Enter")document.querySelector("[data-s]").click();else if(e.key==="Escape")document.querySelector("[data-x]").click()}});
+document.addEventListener("click",e=>{
+ const t=e.target,c=t.dataset.c,m=t.dataset.m,d=t.dataset.d,ge=t.dataset.e,gs=t.dataset.s,gx=t.dataset.x;
+ if(ge!==undefined){ed=+ge;res();$("#ee").focus()}
+ else if(gs!==undefined){const a=$("#ee").value.trim(),b=$("#ef").value.trim();if(a&&b){const nk=$("#ec").value;if(nk===cat)S[cat][+gs]=[a,b];else{S[cat].splice(+gs,1);S[nk].push([a,b])}queue=[];save();ed=-1;render()}else{ed=-1;res()}}
+ else if(gx!==undefined){ed=-1;res()}
+ else if(c){cat=c;qe=qf="";ed=-1;all=false;queue=[];render()}
+ else if(m){mode=m;ed=-1;all=false;render()}
+ else if(d!==undefined&&confirm("Supprimer cette entrée ?")){S[cat].splice(+d,1);queue=[];save();render()}
+});
+
+render();
+</script></body></html>
