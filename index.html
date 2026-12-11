@@ -74,7 +74,7 @@ function list(){
  $("#ad").onclick=add;$("#nf").onkeydown=e=>{if(e.key==="Enter")add()};
  $("#bkh").onclick=()=>{const sc=document.scripts[document.scripts.length-1],t=sc.textContent.replace(/const D=\{.*?\},K=/s,()=>"const D="+JSON.stringify(S).replace(/<\//g,"<\\/")+",K="),h="<!DOCTYPE html>\n"+document.documentElement.outerHTML.replace(sc.textContent,()=>t),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html;charset=utf-8"}));a.download="english-alain.html";a.click();const x=$("#xm");if(x)x.textContent="Fichier english-alain.html téléchargé avec tous les mots."};
  $("#bkc").onclick=()=>{const q=t=>'"'+String(t).replace(/"/g,'""')+'"',L=[["Catégorie","Anglais","Français"]];Object.keys(S).forEach(k=>S[k].forEach(p=>L.push([N[k],p[0],p[1]])));saveCsv("english-alain-sauvegarde-"+new Date().toISOString().slice(0,10)+".csv","\uFEFF"+L.map(r=>r.map(q).join(";")).join("\r\n"))};
- $("#xl").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;let t;try{t=await importXlsx(f)}catch(x){t="Fichier illisible : utilisez un .xlsx (colonne A anglais, colonne B français)."}$("#xm").textContent=t};
+ $("#xl").onchange=async ev=>{const inp=ev.target,f=inp.files[0];if(!f)return;$("#xm").textContent="Lecture de "+f.name+"…";let t;try{t=await importXlsx(f)}catch(x){t="Fichier illisible : utilisez un .xlsx (colonne A anglais, colonne B français)."}inp.value="";$("#xm").textContent=f.name+" : "+t};
  res();
 }
 async function folder(){
@@ -103,6 +103,13 @@ async function importXlsx(file){
    let val=t&&t[1]==="s"&&v?sh[+v[1]]:t&&t[1]==="inlineStr"?dec([...b.matchAll(/<t\b[^>]*>(.*?)<\/t>/gs)].map(m=>m[1]).join("")):v?dec(v[1]):"";
    row[col[1].charCodeAt(0)-65]=String(val||"").trim()}
   rows.push(row)}
+ if(rows.length&&/^cat[eé]gorie$/i.test(rows[0][0]||"")){
+  const inv={};Object.keys(N).forEach(k=>inv[N[k].toLowerCase()]=k);
+  const R={};Object.keys(N).forEach(k=>R[k]=[]);let n=0,bad=0;
+  for(const r of rows.slice(1)){const k=inv[(r[0]||"").toLowerCase()];if(!r[1]||!r[2])continue;if(!k){bad++;continue}R[k].push([r[1],r[2]]);n++}
+  S=R;queue=[];save();render();
+  return n+" mots restaurés (données remplacées)"+(bad?", "+bad+" ligne(s) à catégorie inconnue ignorée(s).":".");
+ }
  if(rows.length&&/^(anglais|english|mot|word)$/i.test(rows[0][0]||""))rows.shift();
  const have=new Set(S[cat].map(p=>p[0].toLowerCase())),add=[];let dup=0;
  for(const[a,b]of rows){if(!a||!b)continue;if(have.has(a.toLowerCase())){dup++;continue}have.add(a.toLowerCase());add.push([a,b])}
