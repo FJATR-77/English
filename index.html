@@ -68,13 +68,13 @@ function res0(){
 }
 function list(){
  $("#view").innerHTML=`<input id="qe" placeholder="Chercher en anglais" value="${esc(qe)}" autocomplete="off"><input id="qf" placeholder="Chercher en français" value="${esc(qf)}" autocomplete="off" style="margin-top:8px"><div id="res"></div>
- <details><summary>Ajouter un mot</summary><div class="add"><input id="ne" placeholder="Anglais"><input id="nf" placeholder="Français"><button class="btn" id="ad">Ajouter</button></div><button class="btn s" id="bkc" style="margin-top:4px">Sauvegarde CSV</button> <button class="btn s" id="bkh" style="margin-top:4px">Enregistrer le fichier</button> <label class="btn s" style="display:inline-block;margin-top:4px">Importer un fichier Excel (.xlsm)<input type="file" id="xl" accept=".xlsm" hidden></label></details><p class="mu" id="xm"></p>`;
+ <details><summary>Ajouter un mot</summary><div class="add"><input id="ne" placeholder="Anglais"><input id="nf" placeholder="Français"><button class="btn" id="ad">Ajouter</button></div><button class="btn s" id="bkc" style="margin-top:4px">Sauvegarde CSV</button> <button class="btn s" id="bkh" style="margin-top:4px">Enregistrer le fichier</button> <label class="btn s" style="display:inline-block;margin-top:4px">Importer un fichier CSV<input type="file" id="xl" accept=".csv" hidden></label></details><p class="mu" id="xm"></p>`;
  $("#qe").onclick=$("#qf").onclick=e=>{const i=e.target.id;if(lf&&lf!==i){qe=qf="";$("#qe").value=$("#qf").value=""}all=!(all&&lf===i);lf=i;res()};$("#qe").oninput=e=>{qe=e.target.value;res()};$("#qf").oninput=e=>{qf=e.target.value;res()};
  const add=()=>{const e=$("#ne").value.trim(),f=$("#nf").value.trim();if(!e||!f)return;S[cat].push([e,f]);S[cat].sort((a,b)=>a[0].localeCompare(b[0],"en",{sensitivity:"base"}));queue=[];save();render()};
  $("#ad").onclick=add;$("#nf").onkeydown=e=>{if(e.key==="Enter")add()};
  $("#bkh").onclick=()=>{const sc=document.scripts[document.scripts.length-1],t=sc.textContent.replace(/const D=\{.*?\},K=/s,()=>"const D="+JSON.stringify(S).replace(/<\//g,"<\\/")+",K="),h="<!DOCTYPE html>\n"+document.documentElement.outerHTML.replace(sc.textContent,()=>t),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html;charset=utf-8"}));a.download="english-alain.html";a.click();const x=$("#xm");if(x)x.textContent="Fichier english-alain.html téléchargé avec tous les mots."};
  $("#bkc").onclick=()=>{const q=t=>'"'+String(t).replace(/"/g,'""')+'"',L=[["Catégorie","Anglais","Français"]];Object.keys(S).forEach(k=>S[k].forEach(p=>L.push([N[k],p[0],p[1]])));saveCsv("english-alain-sauvegarde-"+new Date().toISOString().slice(0,10)+".csv","\uFEFF"+L.map(r=>r.map(q).join(";")).join("\r\n"))};
- $("#xl").onchange=async ev=>{const inp=ev.target,f=inp.files[0];if(!f)return;$("#xm").textContent="Lecture de "+f.name+"…";let t;try{t=await importXlsx(f)}catch(x){t="Fichier illisible : utilisez un .xlsm (colonne A anglais, colonne B français)."}inp.value="";$("#xm").textContent=f.name+" : "+t};
+ $("#xl").onchange=async ev=>{const inp=ev.target,f=inp.files[0];if(!f)return;$("#xm").textContent="Lecture de "+f.name+"…";let t;try{t=await importXlsx(f)}catch(x){t="Fichier illisible : utilisez un .csv (colonne A anglais, colonne B français)."}inp.value="";$("#xm").textContent=f.name+" : "+t};
  res();
 }
 async function folder(){
@@ -95,15 +95,14 @@ async function readZip(buf){const v=new DataView(buf),u=new Uint8Array(buf),F={}
 const zget=async(F,k)=>{const[m,d]=F[k];return new TextDecoder().decode(m===8?await inflate(d):d)};
 const dec=t=>t.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n)).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&");
 async function importXlsx(file){
- const F=await readZip(await file.arrayBuffer());let sh=[];
- if(F["xl/sharedStrings.xml"])sh=[...(await zget(F,"xl/sharedStrings.xml")).matchAll(/<si\b[^>]*>(.*?)<\/si>/gs)].map(m=>dec([...m[1].matchAll(/<t\b[^>]*>(.*?)<\/t>/gs)].map(t=>t[1]).join("")));
- const name=Object.keys(F).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0],x=await zget(F,name),rows=[];
- for(const r of x.matchAll(/<row\b[^>]*>(.*?)<\/row>/gs)){const row=[];
-  for(const c of r[1].matchAll(/<c\b([^>]*?)(?:\/>|>(.*?)<\/c>)/gs)){const at=c[1],b=c[2]||"",col=/\sr="([A-Z]+)/.exec(at),t=/\st="(\w+)"/.exec(at),v=/<v>(.*?)<\/v>/s.exec(b);if(!col)continue;
-   let val=t&&t[1]==="s"&&v?sh[+v[1]]:t&&t[1]==="inlineStr"?dec([...b.matchAll(/<t\b[^>]*>(.*?)<\/t>/gs)].map(m=>m[1]).join("")):v?dec(v[1]):"";
-   row[col[1].charCodeAt(0)-65]=String(val||"").trim()}
-  rows.push(row)}
- if(rows.length&&/^cat[eé]gorie$/i.test(rows[0][0]||"")){
+ const txt=(await file.text()).replace(/^\uFEFF/,""),sep=txt.split(/\r?\n/)[0].includes(";")?";":",",rows=[];let row=[],c="",q=false;
+ for(let i=0;i<txt.length;i++){const ch=txt[i];
+  if(q){if(ch=='"'){if(txt[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"')q=true;
+  else if(ch==sep){row.push(c.trim());c=""}
+  else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&txt[i+1]=="\n")i++;row.push(c.trim());c="";rows.push(row);row=[]}
+  else c+=ch}
+ if(c||row.length){row.push(c.trim());rows.push(row)} if(rows.length&&/^cat[eé]gorie$/i.test(rows[0][0]||"")){
   const inv={};Object.keys(N).forEach(k=>inv[N[k].toLowerCase()]=k);
   const R={};Object.keys(N).forEach(k=>R[k]=[]);let n=0,bad=0;
   for(const r of rows.slice(1)){const k=inv[(r[0]||"").toLowerCase()];if(!r[1]||!r[2])continue;if(!k){bad++;continue}R[k].push([r[1],r[2]]);n++}
